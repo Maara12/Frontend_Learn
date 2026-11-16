@@ -81,11 +81,15 @@ function NullAndUndefined()
 
 console.log("*** PERSONAL INFO *** \n");
 DisplayPersonalInfo();
+
 console.log("\n*** FAVOURITES *** \n");
 DisplayFavorites();
+
 console.log("\n*** TYPE OF Data *** \n");;
 UseTypeOf();
+
 console.log("\n*** VARIABLE DECLARATION *** \n");;
 VariableDeclaration();
+
 console.log("\n*** NULL AND UNDEFINED *** \n");;
 NullAndUndefined();

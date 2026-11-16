@@ -115,17 +115,53 @@ function LeapYear(year)
         console.log(year + " is Not a Leap Year")
 }
 
+function ElectricityBillCalculator(units) 
+{
+    if(units <= 100 && units > 0)
+    {
+        let c = units * 2
+        console.log(`Total Cost for ${units} is ${c}`)
+    }
+    else if(units <= 200 && units > 0)
+    {
+        let a = 100 * 2
+        let b = (units - 100) * 3
+        let c = (a + b)
+        console.log(`Total Cost for ${units} is ${c}`)
+    }
+    else if(units <= 300 && units > 0)
+    {
+        let a = 100 * 2
+        let b = 100 * 3
+        let d = (units - 200) * 5
+        let c = a + b + d
+        console.log(`Total Cost for ${units} is ${c}`)
+    }
+    else
+        console.log("Invalid Units")
+    
+}
+
 console.log("\n *** Odd Or Even *** \n");
 OddOrEven(12);
+
 console.log(" \n *** Largest of Three *** \n");
 FindLargestOfThreeNumbers(100,100,50);
+
 console.log(" \n *** Eligible To Vote *** \n");
 EligibleToVote(15);
+
 console.log(" \n *** Grade Calculator *** \n");
 GradeCalculator(88);
+
 console.log(" \n *** Case Switch *** \n");
 CaseSwitch(88,0,"/");
+
 console.log(" \n *** FizzBuzz *** \n");
 FizzBuzz(9);
+
 console.log(" \n *** Leap Year *** \n");
 LeapYear("1994");
+
+console.log(" \n *** Electricity Bill Calculator *** \n");
+ElectricityBillCalculator(0);
