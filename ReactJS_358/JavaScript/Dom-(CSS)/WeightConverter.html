@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Weight Converter</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f6fed0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .container {
+      background-color: rgb(177, 255, 122);
+      padding: 25px;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+      width: 320px;
+      text-align: center;
+    }
+
+    h2 {
+      margin-bottom: 20px;
+      color: #333;
+    }
+
+    input {
+      width: 90%;
+      padding: 10px;
+      margin-bottom: 15px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      font-size: 16px;
+    }
+
+    button {
+      width: 97%;
+      padding: 10px;
+      background-color: #f9996d;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #0056b3;
+    }
+
+    #error {
+      color: red;
+      margin-top: 10px;
+      font-size: 14px;
+    }
+
+    .output {
+      margin-top: 20px;
+      text-align: left;
+    }
+
+    .output p {
+      background-color: #eef;
+      padding: 10px;
+      border-radius: 4px;
+      margin: 8px 0;
+      font-size: 15px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h2>Weight Converter</h2>
+    <input type="number" id="gramsInput" placeholder="Enter weight in grams">
+    <button type="button" id="convertBtn">Convert</button>
+    <p id="error"></p>
+
+    <div class="output">
+      <p>Kilograms: <span id="kgOutput">0</span></p>
+      <p>Milligrams: <span id="mgOutput">0</span></p>
+    </div>
+  </div>
+
+  <script>
+    const gramsInput = document.getElementById("gramsInput");
+    const convertBtn = document.querySelector("#convertBtn");
+    const errorText = document.getElementById("error");
+    const kgOutput = document.getElementById("kgOutput");
+    const mgOutput = document.getElementById("mgOutput");
+
+    function resetOutputs() {
+      kgOutput.textContent = "0";
+      mgOutput.textContent = "0";
+    }
+
+    function convertWeight() {
+      const inputValue = gramsInput.value.trim();
+
+      if (inputValue === "") {
+        errorText.textContent = "Please enter a weight in grams.";
+        resetOutputs();
+      } else if (isNaN(Number(inputValue)) || Number(inputValue) < 0) {
+        errorText.textContent = "Weight cannot be a negative number.";
+        resetOutputs();
+      } else {
+        errorText.textContent = "";
+        const grams = Number(inputValue);
+        const kg = grams / 1000;
+        const mg = grams * 1000;
+
+        kgOutput.innerHTML = kg + " kg";
+        mgOutput.innerHTML = mg + " mg";
+      }
+    }
+
+    convertBtn.addEventListener("click", convertWeight);
+  </script>
+
+</body>
+</html>

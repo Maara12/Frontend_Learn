@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simple Interest Calculator</title>
+  <style>
+    body {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #93f7e6;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+    }
+
+    .card {
+      background-color: #b6ffd8;
+      width: 380px;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid #cce3d8;
+      box-shadow: 0 8px 20px rgba(20, 80, 50, 0.12);
+    }
+
+    .header {
+      background-color: #1b5e3c;
+      color: #ffffff;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .header h2 {
+      margin: 0;
+      font-size: 22px;
+      letter-spacing: 0.5px;
+    }
+
+    .content {
+      padding: 24px;
+    }
+
+    .input-group {
+      margin-bottom: 15px;
+      text-align: left;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 14px;
+      font-weight: bold;
+      color: #2c4a3b;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid #b8d5c7;
+      border-radius: 8px;
+      font-size: 15px;
+      box-sizing: border-box;
+      outline: none;
+    }
+
+    input:focus {
+      border-color: #1b5e3c;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    button {
+      flex: 1;
+      padding: 11px;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    #calculateBtn {
+      background-color: #1b5e3c;
+      color: #ffffff;
+      border: none;
+    }
+
+    #calculateBtn:hover {
+      background-color: #14472d;
+    }
+
+    #resetBtn {
+      background-color: #ffffff;
+      color: #1b5e3c;
+      border: 2px solid #1b5e3c;
+    }
+
+    #resetBtn:hover {
+      background-color: #eef7f2;
+    }
+
+    #error {
+      color: #c62828;
+      font-size: 14px;
+      margin-top: 12px;
+      min-height: 18px;
+      text-align: center;
+    }
+
+    .results {
+      margin-top: 15px;
+      background-color: #f4faf7;
+      border: 1px solid #d5e8de;
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+
+    .result-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 8px 0;
+      border-bottom: 1px solid #dcebe3;
+      font-size: 15px;
+      color: #333333;
+    }
+
+    .result-row:last-child {
+      border-bottom: none;
+      font-weight: bold;
+      color: #1b5e3c;
+      font-size: 16px;
+      padding-top: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <div class="header">
+      <h2>Simple Interest Calculator</h2>
+    </div>
+
+    <div class="content">
+      <div class="input-group">
+        <label for="principalInput">Principal Amount</label>
+        <input type="number" id="principalInput" placeholder="e.g. 10000">
+      </div>
+
+      <div class="input-group">
+        <label for="rateInput">Interest Rate (%)</label>
+        <input type="number" id="rateInput" placeholder="e.g. 5">
+      </div>
+
+      <div class="input-group">
+        <label for="timeInput">Time (Years)</label>
+        <input type="number" id="timeInput" placeholder="e.g. 2">
+      </div>
+
+      <div class="btn-group">
+        <button type="button" id="calculateBtn">Calculate</button>
+        <button type="button" id="resetBtn">Reset</button>
+      </div>
+
+      <p id="error"></p>
+
+      <div class="results">
+        <div class="result-row">
+          <span>Principal Amount</span>
+          <span id="principalOutput">0.00</span>
+        </div>
+        <div class="result-row">
+          <span>Total Interest</span>
+          <span id="interestOutput">0.00</span>
+        </div>
+        <div class="result-row">
+          <span>Final Amount</span>
+          <span id="finalOutput">0.00</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const principalInput = document.getElementById("principalInput");
+    const rateInput = document.getElementById("rateInput");
+    const timeInput = document.getElementById("timeInput");
+
+    const calculateBtn = document.querySelector("#calculateBtn");
+    const resetBtn = document.querySelector("#resetBtn");
+    const errorText = document.getElementById("error");
+
+    const principalOutput = document.getElementById("principalOutput");
+    const interestOutput = document.getElementById("interestOutput");
+    const finalOutput = document.getElementById("finalOutput");
+
+    function resetOutputs() {
+      principalOutput.textContent = "0.00";
+      interestOutput.textContent = "0.00";
+      finalOutput.textContent = "0.00";
+    }
+
+    function calculateInterest() {
+      const pValue = principalInput.value.trim();
+      const rValue = rateInput.value.trim();
+      const tValue = timeInput.value.trim();
+
+      if (pValue === "" || rValue === "" || tValue === "") {
+        errorText.textContent = "Please fill in all fields.";
+        resetOutputs();
+      } else {
+        const principal = Number(pValue);
+        const rate = Number(rValue);
+        const time = Number(tValue);
+
+        if (isNaN(principal) || isNaN(rate) || isNaN(time) || principal < 0 || rate < 0 || time < 0) {
+          errorText.textContent = "Values cannot be negative.";
+          resetOutputs();
+        } else {
+          errorText.textContent = "";
+          const simpleInterest = (principal * rate * time) / 100;
+          const finalAmount = principal + simpleInterest;
+
+          principalOutput.innerHTML = principal.toFixed(2);
+          interestOutput.innerHTML = simpleInterest.toFixed(2);
+          finalOutput.innerHTML = finalAmount.toFixed(2);
+        }
+      }
+    }
+
+    function resetAll() {
+      principalInput.value = "";
+      rateInput.value = "";
+      timeInput.value = "";
+      errorText.textContent = "";
+      resetOutputs();
+    }
+
+    calculateBtn.addEventListener("click", calculateInterest);
+    resetBtn.addEventListener("click", resetAll);
+  </script>
+
+</body>
+</html>
