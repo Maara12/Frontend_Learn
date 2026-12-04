@@ -21,6 +21,10 @@ import ChangeNameState from './Practice/State/ChangeNameState.jsx'
 import ToggleMessage from './Practice/State/ToggleMessage.jsx'
 import ShowHideText from './Practice/State/ShowHideText.jsx'
 import EmployeeDesignationState from './Practice/State/EmployeeDesignationState.jsx'
+import FruitList from './Practice/ListAndKeys/FruitList.jsx'
+import MovieList from './Practice/ListAndKeys/MovieList.jsx'
+import EmployeeTable from './Practice/ListAndKeys/EmployeeTable.jsx'
+import FilterProduct from './Practice/ListAndKeys/FilterProduct.jsx'
 
 
 
@@ -29,8 +33,10 @@ function App() {
 
   return (
     <>
-      
-      <EmployeeDesignationState/>
+      {/* <FilterProduct/> */}
+      {/* <MovieList/> */}
+      <FruitList/>
+      {/* <EmployeeDesignationState/> */}
       {/* <ShowHideText message="Learning React"/> */}
       {/* <ToggleMessage/> */}
       {/* <ChangeNameState name ={"Maara"}/> */}
