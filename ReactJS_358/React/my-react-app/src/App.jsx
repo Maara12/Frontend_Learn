@@ -9,21 +9,56 @@ import Content from './Practice/Components/content.jsx'
 import Footer from './Practice/Components/footer.jsx'
 import Student from './Practice/Components/student.jsx'
 import Employee from  './Practice/Components/employee.jsx'
+import UserProfile from './Practice/Props/UserProfile.jsx'
+import Counter from './Practice/State/Counter.jsx'
+import PasswordToggle from './Practice/State/PasswordToggle.jsx'
+import User from './Practice/Props/User.jsx'
+import ProductProp from './Practice/Props/ProductProp.jsx'
+import EmployeePropj from './Practice/Props/EmployeePropj.jsx'
+import StudentProp from './Practice/Props/StudentProp.jsx'
+import BookProp from './Practice/Props/BookProp.jsx'
+import ChangeNameState from './Practice/State/ChangeNameState.jsx'
+import ToggleMessage from './Practice/State/ToggleMessage.jsx'
+import ShowHideText from './Practice/State/ShowHideText.jsx'
+import EmployeeDesignationState from './Practice/State/EmployeeDesignationState.jsx'
+
+
 
 function App() {
   const [count, setCount] = useState(0)
 
   return (
     <>
-      <Header/>
+      
+      <EmployeeDesignationState/>
+      {/* <ShowHideText message="Learning React"/> */}
+      {/* <ToggleMessage/> */}
+      {/* <ChangeNameState name ={"Maara"}/> */}
+      {/* <StudentProp name = "Maara" age = {26} city = "Madurai"/>
+      <StudentProp name = "Daaea" age = {34} city = "Feee"/>
+      <br></br>
+      <BookProp bookName="Song of Fire and Ice" author="George R.R. Martin"
+        price = {5000}/> */}
+      
+      {/* <EmployeePropj name="Maara" role="Software Developer"/>
+      <EmployeePropj name="Faara" role="Software "/> */}
+      {/* <UserProfile name="Maara" age={26} city="Madurai"/>
+      <UserProfile name="Grey" age={23} city="Chennai"/>
+      <UserProfile name="Green" age={12} city="Nigeria"/> */}
+      {/* <Counter/> */}
+      {/* <User name={"Maara"}/>
+      <ProductProp name="Mobile" price={30000}/> */}
+      {/* <EmployeePropj name="Maara" age={26} city="Madurai"/> */}
+      {/* <Header/>
       <br></br>
       <br></br>
       <Student/>
       <br></br>
+      <br></br> */}
+
+      {/* <Employee/>
       <br></br>
-      <Employee/>
-      <br></br>
-      <Footer/>
+      <Footer/> */}
       {/* <section id="center">
         <div className="hero">
           <img src={heroImg} className="base" width="170" height="179" alt="" />
